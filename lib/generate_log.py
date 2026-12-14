@@ -1,7 +1,7 @@
-from datetime import datetime
-import os
+# from datetime import datetime
+# import os
 
-def generate_log(data):
+# def generate_log(data):
     # TODO: Implement log generation logic
 
     # STEP 1: Validate input
@@ -16,4 +16,25 @@ def generate_log(data):
 
     # STEP 4: Print a confirmation message with the filename
 
-    pass
+    # pass
+
+from datetime import datetime
+
+log_data = [
+    "User logged in",
+    "User updated profile",
+    "Report exported"
+]
+
+def generate_log():
+    filename = f"log_{datetime.now().strftime('%Y%m%d')}.txt"
+
+    with open(filename, "w") as file:
+        for entry in log_data:
+            file.write(f"{entry}\n")
+
+    print(f"Log written to {filename}")
+
+
+if __name__ == "__main__":
+    generate_log()
